@@ -27,9 +27,18 @@ yarn-error.log*
 
 # local env files
 .env*.local
+.env.local
 
 # vercel
 .vercel
+
+# user uploads + account data (local dev only)
+/public/uploads/
+/data/
+!/data/.gitkeep
+
+# dev server log
+dev-server.log
 
 # typescript
 *.tsbuildinfo

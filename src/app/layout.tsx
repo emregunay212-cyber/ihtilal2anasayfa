@@ -1,78 +1,49 @@
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Cinzel, Inter } from "next/font/google";
 
 import "../styles/reset.css";
 import "../styles/globals.css";
 
-const poppins = Poppins({ weight: "400", subsets: ["latin"] });
+import { AuthModalProvider } from "@/contexts/AuthModalContext";
+import { CMSProvider } from "@/contexts/CMSContext";
+import { UserAuthProvider } from "@/contexts/UserAuthContext";
+import { NoiseOverlay } from "@/components/ui/NoiseOverlay";
+import { Vignette } from "@/components/ui/Vignette";
+
+const cinzel = Cinzel({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	variable: "--font-cinzel",
+	display: "swap",
+});
+
+const inter = Inter({
+	subsets: ["latin"],
+	weight: ["400", "500", "600", "700"],
+	variable: "--font-inter",
+	display: "swap",
+});
 
 export const metadata: Metadata = {
-	title: "Metin2 | Gameforge",
+	title: "İhtilal2 | 1-105 Orta Emek PvP Server",
 	description:
-		"Torna-te parte do lendário MMO de acção oriental! Testa as tuas habilidades em épicas batalhas PvE contra dragões e sinistros lordes dos demónios, participa em implacáveis duelos PvP e torna-te num verdadeiro mestre das artes marciais!",
+		"İhtilal2 — 1-105 orta emek yapısıyla, modern PvP, sıfırdan dengeli ekonomi. 15 Haziran 2026 açılış.",
 	category: "game",
-	applicationName: "Next Project Metin2",
-	authors: { name: "Gameforge", url: "https://gameforge.com/pt-PT/" },
-	generator: "Next.js",
+	applicationName: "İhtilal2 PvP Server",
+	authors: { name: "İhtilal2 Ekibi" },
 	keywords:
-		"Metin2, MMORPG, Jogo Online, Armas e Armaduras, Missões Épicas, Guildas e Alianças, Personagens e Classes, Combate PvP, Monstros e Criaturas, Mapas e Territórios, Itens e Equipamentos, Desenvolvimento de Personagem, Eventos Especiais, Mercado e Economia do Jogo, Magias e Habilidades, Estratégias de Combate, Comércio e Negociação, Aventuras e Exploração, Sistema de Níveis,Comunidade de Jogadores",
-	creator: "Next.js",
-	publisher: "Gameforge",
-	robots: {
-		index: false,
-		follow: true,
-		nocache: true,
-		googleBot: {
-			index: true,
-			follow: false,
-			noimageindex: true,
-			"max-video-preview": -1,
-			"max-image-preview": "large",
-			"max-snippet": -1,
-		},
-	},
+		"metin2, private server, pvp, ihtilal2, 1-105, orta emek, metin2 türkiye",
 	openGraph: {
 		type: "website",
-		url: "https://next-project-metin2.vercel.app",
-		title: "Metin2 | Gameforge",
-		description:
-			"Metin2, MMORPG, Jogo Online, Armas e Armaduras, Missões Épicas, Guildas e Alianças, Personagens e Classes, Combate PvP, Monstros e Criaturas, Mapas e Territórios, Itens e Equipamentos, Desenvolvimento de Personagem, Eventos Especiais, Mercado e Economia do Jogo, Magias e Habilidades, Estratégias de Combate, Comércio e Negociação, Aventuras e Exploração, Sistema de Níveis,Comunidade de Jogadores",
-		siteName: "Metin2 | Gameforge",
-		images: [
-			{
-				url: "./assets/logo-gameforge.svg",
-			},
-		],
+		title: "İhtilal2 | 1-105 Orta Emek PvP Server",
+		description: "15 Haziran 2026 açılış. Pre-register şimdi açık.",
+		siteName: "İhtilal2",
 	},
 	referrer: "origin-when-cross-origin",
-	manifest: "/site.webmanifest",
-	icons: [
-		{ rel: "apple-touch-icon", sizes: "180x180", url: "/apple-touch-icon.png" },
-		{
-			rel: "icon",
-			type: "image/png",
-			sizes: "32x32",
-			url: "/favicon-32x32.png",
-		},
-		{
-			rel: "icon",
-			type: "image/png",
-			sizes: "16x16",
-			url: "/favicon-16x16.png",
-		},
-	],
-	appleWebApp: {
-		capable: true,
-		title: "Metin2",
-		statusBarStyle: "default",
-	},
 };
 
 export const viewport: Viewport = {
-	themeColor: [
-		{ media: "(prefers-color-scheme: light)", color: "white" },
-		{ media: "(prefers-color-scheme: dark)", color: "black" },
-	],
+	themeColor: [{ color: "#0a0707" }],
 	width: "device-width",
 	initialScale: 1,
 	maximumScale: 1,
@@ -85,8 +56,18 @@ interface RootProps {
 
 export default function RootLayout({ children }: RootProps) {
 	return (
-		<html lang="en">
-			<body className={poppins.className}>{children}</body>
+		<html lang="tr" className={`${cinzel.variable} ${inter.variable}`}>
+			<body className="font-body bg-darkBg text-bone antialiased">
+				<UserAuthProvider>
+					<CMSProvider>
+						<AuthModalProvider>
+							<Vignette />
+							<NoiseOverlay />
+							{children}
+						</AuthModalProvider>
+					</CMSProvider>
+				</UserAuthProvider>
+			</body>
 		</html>
 	);
 }

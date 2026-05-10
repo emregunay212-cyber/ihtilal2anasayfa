@@ -1,3 +1,86 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0a0707;
+    color: #f5efe4;
+    font-family: var(--font-inter), sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cinzel), serif;
+  }
+
+  /* Sticky header anchor offset */
+  :target {
+    scroll-margin-top: 80px;
+  }
+
+  /* Scrollbar polish */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0a0707;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #3a2a18;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c9a961;
+  }
+}
+
+@layer utilities {
+  .text-shadow-blood {
+    text-shadow: 0 2px 20px rgba(154, 26, 26, 0.6);
+  }
+
+  .text-shadow-gold {
+    text-shadow: 0 0 20px rgba(201, 169, 97, 0.5);
+  }
+
+  .gold-divider {
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(201, 169, 97, 0.4) 50%,
+      transparent 100%
+    );
+  }
+
+  .ornate-border {
+    position: relative;
+  }
+
+  .ornate-border::before,
+  .ornate-border::after {
+    content: "◆";
+    position: absolute;
+    color: #c9a961;
+    font-size: 8px;
+  }
+
+  .ornate-border::before {
+    left: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .ornate-border::after {
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+}

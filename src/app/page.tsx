@@ -1,190 +1,149 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import LogoGameForge from "@/assets/logo-gameforge.svg";
 import React, { useState } from "react";
-import { Button } from "@/components/Button";
-import {
-	FaBars,
-	FaFacebookF,
-	FaInstagram,
-	FaSteam,
-	FaTwitter,
-	FaYoutube,
-} from "react-icons/fa";
-import { Menu } from "@/components/Menu";
+import Link from "next/link";
+import { FaDownload } from "react-icons/fa";
+
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+import { ServerStats } from "@/components/ServerStats";
+import { QuickLinks } from "@/components/QuickLinks";
+import { CountdownBanner } from "@/components/CountdownBanner";
+import { IntroVideo } from "@/components/IntroVideo";
+import { News } from "@/components/News";
+import { Events } from "@/components/Events";
+import { Features } from "@/components/Features";
+import { Rates } from "@/components/Rates";
+import { Ranking } from "@/components/Ranking";
+import { GuildRanking } from "@/components/GuildRanking";
+import { Videos } from "@/components/Videos";
+import { Download } from "@/components/Download";
+import { AuthModals } from "@/components/AuthModal";
+import { useAuthModal } from "@/contexts/AuthModalContext";
 import { contents } from "@/mock/contents";
 
-import Metin2Title from "../assets/metin2.webp";
-
 export default function Home() {
-	const [openMenu, setOpenMenu] = useState(false);
 	const [currentIndex, setCurrentIndex] = useState(0);
+	const { open } = useAuthModal();
 
-	const handleClick = () => {
-		setOpenMenu(!openMenu);
-	};
-
-	const handleSlide = (newIndex: number) => {
-		setCurrentIndex(newIndex);
-	};
+	const handleSlide = (newIndex: number) => setCurrentIndex(newIndex);
 
 	return (
-		<div className="flex flex-col w-full h-screen bg-hero-pattern bg-cover bg-center bg-no-repeat">
-			<header className="text-disabledGray font-semibold">
-				<section className="container mx-auto p-4">
-					<div className="flex flex-row justify-between items-center gap-20">
-						<Image
-							src={LogoGameForge}
-							width={150}
-							alt="Logo"
-							aria-label="Logo"
-						/>
-						<Button
-							className="lg:hidden text-white outline-none"
-							onClick={handleClick}
-							ariaLabel="Menu"
+		<div className="relative flex flex-col w-full min-h-screen bg-darkBg text-bone">
+			<SiteHeader />
+
+			{/* ─── HERO ─── */}
+			<main className="relative flex flex-col justify-center min-h-[92vh] bg-hero-throne bg-cover bg-center bg-no-repeat">
+				<div className="absolute inset-0 bg-gradient-to-r from-darkBg via-darkBg/85 to-darkBg/30" />
+				<div className="absolute inset-0 bg-gradient-to-t from-darkBg via-transparent to-transparent" />
+				<div className="absolute inset-0 bg-gradient-to-b from-darkBg/40 via-transparent to-darkBg/40" />
+
+				<div className="relative container mx-auto px-4 py-20">
+					<div className="max-w-xl flex flex-col gap-6">
+						<div
+							className="inline-flex items-center gap-2 w-fit px-3 py-1.5
+							border border-blood/40 bg-blood/5 text-blood
+							text-[10px] uppercase tracking-[0.3em] font-semibold"
 						>
-							<FaBars size={24} />
-						</Button>
-						<Menu openMenu={openMenu} />
-					</div>
-				</section>
-			</header>
-			<main className="flex flex-1 text-white">
-				<section className="container mx-auto p-4 flex flex-col justify-center">
-					<article className="flex flex-col gap-4 w-[288px] md:w-1/2 lg:w-1/2 xl:w-1/3 lg:grid lg:grid-cols-4">
-						<div className="flex flex-col justify-start lg:order-2 lg:col-span-3">
-							<Image
-								src={Metin2Title}
-								className="border-b-[3px] border-disabledGray border-solid pb-2"
-								alt="Metin 2"
-								aria-label="Metin 2"
-								priority
-							/>
-							<div className="relative h-[288px] md:h-[224px] xl:h-[256px]">
-								{contents.map((element, index) => (
-									<p
-										key={index}
-										className={`text-sm leading-8 transition-all duration-1000 ${
-											currentIndex === index
-												? "opacity-100"
-												: "opacity-0 absolute top-0 left-0"
-										}`}
-									>
-										{element.text}
-									</p>
-								))}
+							<span className="w-1.5 h-1.5 rounded-full bg-blood animate-pulse-slow" />
+							15 Haziran 2026 · 0 Açılış
+						</div>
+
+						<div>
+							<div className="text-[10px] uppercase tracking-[0.5em] text-gold/80 mb-3">
+								1-105 ORTA EMEK · MMXXVI
+							</div>
+							<h1 className="font-display text-6xl md:text-8xl font-bold leading-[0.95] tracking-tight">
+								<span className="text-blood text-shadow-blood">İHTİLAL</span>
+								<br />
+								<span className="text-bone">II</span>
+							</h1>
+							<div className="flex items-center gap-3 mt-4">
+								<div className="w-12 h-px bg-gold" />
+								<p className="text-gold text-sm font-semibold tracking-[0.3em] uppercase">
+									Cepheye Hazırlan
+								</p>
 							</div>
 						</div>
-						<nav className="flex flex-row justify-center lg:flex-col gap-2 lg:order-1 lg:row-span-2">
-							{contents.map((_, index) => (
-								<Button
+
+						<div className="relative h-24 mt-2">
+							{contents.map((element, index) => (
+								<p
 									key={index}
-									ariaLabel={`click here to view the ${
-										index === 0
-											? "first slide"
-											: index === 1
-											  ? "second slide"
-											  : "third slide"
-									}`}
-									className={`w-6 h-6 rounded-full z-10 ${
+									className={`text-sm leading-8 text-disabledGray absolute top-0 left-0 max-w-md
+									transition-all duration-700 ${
 										currentIndex === index
-											? "bg-white"
-											: "bg-disabledGray bg-opacity-60"
+											? "opacity-100 translate-y-0"
+											: "opacity-0 translate-y-2 pointer-events-none"
 									}`}
-									onClick={() => handleSlide(index)}
-								></Button>
+								>
+									{element.text.join("")}
+								</p>
 							))}
-						</nav>
-						<div className="flex flex-row justify-start gap-4 mt-4 lg:order-3">
-							<Button
-								className="flex flex-1 lg:flex-none lg:w-28 px-4 py-2 lg:py-[10px] bg-red border-red rounded-2xl"
-								ariaLabel="click here to play now"
-							>
-								<Link
-									href="https://gameforge.com/pt-PT/play/metin2"
-									className="text-white font-semibold"
-									target="_self"
-								>
-									Play Now
-								</Link>
-							</Button>
-							<Button
-								className="flex flex-1 lg:flex-none lg:w-28 px-4 py-2 lg:py-[10px] bg-white border-white rounded-2xl"
-								ariaLabel="click here to sign up"
-							>
-								<Link
-									href="https://gameforge.com/pt-PT/sign-up"
-									className=" text-black font-semibold"
-									target="_self"
-								>
-									Sign Up
-								</Link>
-							</Button>
 						</div>
-					</article>
-				</section>
+
+						<div className="flex gap-2">
+							{contents.map((_, index) => (
+								<button
+									key={index}
+									aria-label={`Slayt ${index + 1}`}
+									onClick={() => handleSlide(index)}
+									className={`h-px transition-all duration-300 ${
+										currentIndex === index
+											? "w-12 bg-gold"
+											: "w-6 bg-disabledGray/40 hover:bg-disabledGray"
+									}`}
+								/>
+							))}
+						</div>
+
+						<div className="flex flex-wrap gap-3 mt-3">
+							<button
+								type="button"
+								onClick={() => open("register")}
+								className="inline-flex items-center justify-center gap-2 px-7 py-3.5
+								bg-blood text-bone text-xs uppercase tracking-[0.25em] font-bold
+								rounded-sm border border-blood
+								hover:bg-gold hover:text-ink hover:border-gold
+								active:scale-[0.98] transition-all duration-200
+								shadow-[0_0_30px_rgba(154,26,26,0.3)]"
+							>
+								Pre-Register Ol
+							</button>
+							<Link
+								href="#download"
+								className="inline-flex items-center justify-center gap-2 px-7 py-3.5
+								border border-bone/40 text-bone text-xs uppercase tracking-[0.25em] font-bold
+								rounded-sm
+								hover:border-gold hover:text-gold hover:bg-gold/5
+								active:scale-[0.98] transition-all duration-200"
+							>
+								<FaDownload size={14} />
+								İstemciyi İndir
+							</Link>
+						</div>
+					</div>
+				</div>
+
+				<div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/40 to-transparent" />
 			</main>
-			<footer>
-				<section className="container mx-auto p-4">
-					<nav className="flex flex-row justify-end gap-4">
-						<Button
-							className="bg-transparent p-1 rounded-full transition-all hover:brightness-90 hover:scale-105 active:scale-95 border-white border-[1px]"
-							ariaLabel="click to acess youtube"
-						>
-							<Link
-								href="https://www.youtube.com/@Gameforge"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<FaYoutube size={16} />
-							</Link>
-						</Button>
-						<Button
-							className="bg-transparent p-1 rounded-full transition-all hover:brightness-90 hover:scale-105 active:scale-95 border-white border-[1px]"
-							ariaLabel="click to acess twitter"
-						>
-							<Link
-								href="https://twitter.com/Gameforge"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<FaTwitter size={16} />
-							</Link>
-						</Button>
-						<Button
-							className="bg-transparent p-1 rounded-full transition-all hover:brightness-90 hover:scale-105 active:scale-95 border-white border-[1px]"
-							ariaLabel="click to acess instagram"
-						>
-							<Link
-								href="https://www.instagram.com/gameforge_com/"
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<FaInstagram size={16} />
-							</Link>
-						</Button>
-						<Button
-							className="bg-transparent p-1 rounded-full transition-all hover:brightness-90 hover:scale-105 active:scale-95 border-white border-[1px]"
-							ariaLabel="click to acess facebook"
-						>
-							<Link href="/">
-								<FaFacebookF size={16} />
-							</Link>
-						</Button>
-						<Button
-							className="bg-transparent p-1 rounded-full transition-all hover:brightness-90 hover:scale-105 active:scale-95 border-white border-[1px]"
-							ariaLabel="click to acess steam"
-						>
-							<Link href="/">
-								<FaSteam size={16} />
-							</Link>
-						</Button>
-					</nav>
-				</section>
-			</footer>
+
+			<CountdownBanner />
+			<IntroVideo />
+			<QuickLinks />
+			<ServerStats />
+			<Features />
+			<Rates />
+			<News />
+			<Events />
+			<Ranking />
+			<GuildRanking />
+			<Videos />
+			<Download />
+
+			<SiteFooter />
+
+			<AuthModals />
 		</div>
 	);
 }

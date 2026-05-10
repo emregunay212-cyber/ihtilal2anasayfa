@@ -1,34 +1,16 @@
 import { Option } from "@/interfaces/Option";
 
 export const menuOptions: Option[] = [
-	{
-		id: 1,
-		url: "/",
-		name: "Home",
-		arialabel: "home page",
-	},
+	{ id: 1, url: "/", name: "Ana Sayfa", arialabel: "ana sayfa" },
 	{
 		id: 2,
-		url: "/game-info",
-		name: "Game info",
-		arialabel: "game information",
+		url: "#features",
+		name: "Özellikler",
+		arialabel: "server özellikleri",
 	},
-	{
-		id: 3,
-		url: "/gallery",
-		name: "Gallery",
-		arialabel: "image gallery",
-	},
-	{
-		id: 4,
-		url: "/guides",
-		name: "Guides",
-		arialabel: "guides",
-	},
-	{
-		id: 5,
-		url: "/about",
-		name: "About",
-		arialabel: "about the game",
-	},
+	{ id: 3, url: "#rates", name: "Oranlar", arialabel: "exp ve drop oranları" },
+	{ id: 4, url: "#ranking", name: "Sıralama", arialabel: "oyuncu sıralaması" },
+	{ id: 5, url: "#", name: "Market", arialabel: "market" },
+	{ id: 6, url: "#", name: "Destek", arialabel: "destek" },
+	{ id: 7, url: "#download", name: "İndir", arialabel: "oyunu indir" },
 ];
