@@ -1,16 +1,20 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
 	images: {
-		// Allow data URLs and local /uploads paths
-		remotePatterns: [],
-		// Increase body size for uploads via API route
+		remotePatterns: [
+			{
+				protocol: "https",
+				hostname: "*.public.blob.vercel-storage.com",
+			},
+		],
 		dangerouslyAllowSVG: false,
 	},
-	// Increase route handler body size for video uploads (50 MB + buffer)
 	experimental: {
 		serverActions: {
 			bodySizeLimit: "60mb",
 		},
+		// Bundle these only on server runtime — avoids webpack issues with undici
+		serverComponentsExternalPackages: ["@vercel/blob", "@vercel/postgres"],
 	},
 };
 

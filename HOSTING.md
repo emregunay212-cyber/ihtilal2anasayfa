@@ -375,3 +375,127 @@ ACCOUNT_STORAGE=mysql npm run dev
 - Form input'lar server tarafında valide edilir
 - Brute-force koruması için rate-limit (IP başına dakikada N istek) önerilir
 
+---
+
+# 🚀 Vercel Production Kurulumu (5 dakika)
+
+Vercel'de auth + upload'ı çalıştırmak için **Vercel Postgres** (hesaplar) ve
+**Vercel Blob** (dosya upload) kullanıyoruz. Kod zaten env var'a göre otomatik
+geçiş yapacak şekilde hazır — sadece Vercel dashboard'dan iki entegrasyonu
+açmak yeterli.
+
+## Adım 1: Vercel Postgres aç (Hesaplar için)
+
+1. https://vercel.com/dashboard adresine git
+2. Projende **Storage** sekmesine geç
+3. **Create Database** → **Postgres** seç
+4. Region: **Frankfurt (fra1)** önerilir (Türkiye'ye en yakın)
+5. **Create** bas
+
+Vercel otomatik olarak şu env var'ları ekler:
+```
+POSTGRES_URL
+POSTGRES_PRISMA_URL
+POSTGRES_URL_NON_POOLING
+POSTGRES_USER
+POSTGRES_HOST
+POSTGRES_PASSWORD
+POSTGRES_DATABASE
+```
+
+> Kod `POSTGRES_URL` varlığını otomatik algılar ve `PostgresAccountStore`'a geçer.
+> Schema (`accounts` tablosu) ilk register isteğinde otomatik oluşturulur.
+
+## Adım 2: Vercel Blob aç (Dosya upload için)
+
+1. Aynı **Storage** sekmesi
+2. **Create Database** → **Blob** seç
+3. **Continue** → **Create**
+
+Vercel otomatik ekler:
+```
+BLOB_READ_WRITE_TOKEN
+```
+
+> `/api/upload` route'u bu token'ın varlığını algılayıp Vercel Blob'a yazar.
+> Token yoksa local `/public/uploads/` klasörüne düşer (dev için).
+
+## Adım 3: Yeniden Deploy
+
+Env var'lar projeye bağlandıktan sonra:
+
+```bash
+npx vercel --prod
+```
+
+Veya GitHub push:
+```bash
+git push origin master
+```
+
+Vercel otomatik build alır. **Yeni env var'larla** çalışır.
+
+## Adım 4: Test
+
+1. `https://ihtilal2anasayfa.vercel.app/`
+2. **"Pre-Register Ol"** → kayıt → ✓ Postgres'e yazılır
+3. **"Giriş Yap"** → ✓ Postgres'ten okur
+4. **`/admin/login`** → admin/ihtilal2 → **Hesaplar** → kayıtları gör
+5. **`/admin/medya`** → resim/video yükle → ✓ Vercel Blob'a yazılır
+6. Yüklenen dosya `https://xxx.public.blob.vercel-storage.com/...` URL'iyle servis edilir
+
+## Local Development Hala Çalışır
+
+Local'de `POSTGRES_URL` yoksa otomatik **FileAccountStore** (JSON file) kullanılır.
+`BLOB_READ_WRITE_TOKEN` yoksa otomatik **local FS** kullanılır.
+
+İki ortam birbirinden bağımsız:
+- Vercel: Postgres + Blob (production veriler)
+- Local: data/accounts.json + /public/uploads (geliştirme)
+
+## Local'de Vercel Postgres Test Etmek İstersen
+
+```bash
+# Env var'ları indir
+npx vercel link    # ilk seferde projeyi bağla
+npx vercel env pull .env.local
+
+# Şimdi local de Postgres'e bağlanır
+npm run dev
+```
+
+## Maliyetler (Free Tier)
+
+| Servis | Free Tier | Aşımı |
+|--------|-----------|-------|
+| Vercel Postgres | 256 MB depo, 60 saat işlem/ay | $0.40/GB-month |
+| Vercel Blob | 1 GB depo, 1 GB bant/ay | $0.15/GB-month |
+| Vercel Hosting | Sınırsız static + 100 GB bant | Standart pricing |
+
+Pre-launch dönem için **tamamen ücretsiz** — 256 MB ile binlerce hesap, 1 GB ile
+düzinelerce video tutar.
+
+## Migration: data/accounts.json → Postgres
+
+Eğer local'de zaten kayıt aldıysan ve onları Postgres'e taşımak istersen,
+`/admin/hesaplar` sayfasından göremezsin (Vercel'de). Migration scripti:
+
+```bash
+# scripts/migrate-to-postgres.js
+node -e "
+const fs = require('fs');
+const { sql } = require('@vercel/postgres');
+const accounts = JSON.parse(fs.readFileSync('data/accounts.json','utf8')).accounts;
+(async () => {
+  for (const a of accounts) {
+    await sql\`INSERT INTO accounts (login, password_hash, email, status, cash, created_at)
+      VALUES (\${a.login}, \${a.passwordHash}, \${a.email}, \${a.status}, \${a.cash}, \${a.createdAt})
+      ON CONFLICT DO NOTHING\`;
+  }
+  console.log('Imported', accounts.length, 'accounts');
+})();
+"
+```
+
+Çalıştırmadan önce `vercel env pull .env.local` ile env'leri çek.
+
