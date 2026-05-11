@@ -51,12 +51,12 @@ export default function Home() {
 
 						<div>
 							<div className="text-[10px] uppercase tracking-[0.5em] text-gold/80 mb-3">
-								1-105 ORTA EMEK · MMXXVI
+								1-105 ORTA EMEK · 2026
 							</div>
 							<h1 className="font-display text-6xl md:text-8xl font-bold leading-[0.95] tracking-tight">
 								<span className="text-blood text-shadow-blood">İHTİLAL</span>
 								<br />
-								<span className="text-bone">II</span>
+								<span className="text-bone">2</span>
 							</h1>
 							<div className="flex items-center gap-3 mt-4">
 								<div className="w-12 h-px bg-gold" />

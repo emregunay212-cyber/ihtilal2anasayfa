@@ -52,7 +52,7 @@ export default function AdminLoginPage() {
 					/>
 					<div className="font-display text-2xl font-bold tracking-wider">
 						<span className="text-blood">İHTİLAL</span>
-						<span className="text-bone ml-1">II</span>
+						<span className="text-bone ml-1">2</span>
 					</div>
 					<div className="text-[10px] uppercase tracking-[0.4em] text-gold/80 mt-1">
 						Admin Panel

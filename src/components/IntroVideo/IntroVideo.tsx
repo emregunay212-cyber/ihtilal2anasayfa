@@ -208,7 +208,7 @@ export function IntroVideo() {
 						<div className="text-disabledGray">
 							<span className="text-bone font-semibold">{intro.name}</span>
 							<span className="mx-2">·</span>
-							<span>İhtilal2 · MMXXVI</span>
+							<span>İhtilal2 · 2026</span>
 						</div>
 						<div className="text-[10px] uppercase tracking-[0.25em] text-gold/70">
 							{embedSrc ? "External Embed" : "1080p · 60 FPS"}

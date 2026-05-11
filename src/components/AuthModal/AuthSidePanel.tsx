@@ -40,7 +40,7 @@ export function AuthSidePanel({ title, subtitle }: AuthSidePanelProps) {
 					/>
 					<div className="flex flex-col leading-none">
 						<span className="font-display text-base font-bold text-bone tracking-wider">
-							İHTİLAL<span className="text-blood ml-0.5">II</span>
+							İHTİLAL<span className="text-blood ml-0.5">2</span>
 						</span>
 						<span className="text-[9px] uppercase tracking-[0.3em] text-gold/80 mt-1">
 							PvP Server
@@ -61,7 +61,7 @@ export function AuthSidePanel({ title, subtitle }: AuthSidePanelProps) {
 					</div>
 					<div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-gold/80">
 						<span className="w-1 h-1 rounded-full bg-gold animate-pulse-slow" />
-						İhtilal2 · MMXXVI
+						İhtilal2 · 2026
 					</div>
 				</div>
 			</div>

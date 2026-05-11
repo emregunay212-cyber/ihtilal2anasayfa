@@ -112,7 +112,7 @@ export function AdminShell({ children, title, subtitle }: AdminShellProps) {
 						/>
 						<div className="flex flex-col leading-none">
 							<span className="font-display text-base font-bold text-bone tracking-wider">
-								İHTİLAL<span className="text-blood ml-0.5">II</span>
+								İHTİLAL<span className="text-blood ml-0.5">2</span>
 							</span>
 							<span className="text-[9px] uppercase tracking-[0.3em] text-gold/80 mt-1">
 								Admin Panel
@@ -204,7 +204,7 @@ export function AdminShell({ children, title, subtitle }: AdminShellProps) {
 				{/* Top bar (mobile only — sidebar collapsed) */}
 				<header className="md:hidden bg-cardBg border-b border-border p-4 flex items-center justify-between">
 					<Link href="/admin" className="font-display text-bone font-bold">
-						İHTİLAL<span className="text-blood">II</span>{" "}
+						İHTİLAL<span className="text-blood">2</span>{" "}
 						<span className="text-gold/80 text-[9px] uppercase tracking-[0.3em] ml-1">
 							Admin
 						</span>

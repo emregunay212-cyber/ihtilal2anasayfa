@@ -51,7 +51,7 @@ export function SiteHeader() {
 					/>
 					<div className="hidden sm:flex flex-col leading-none">
 						<span className="font-display text-lg font-bold text-bone tracking-wider">
-							İHTİLAL<span className="text-blood ml-0.5">II</span>
+							İHTİLAL<span className="text-blood ml-0.5">2</span>
 						</span>
 						<span className="text-[9px] uppercase tracking-[0.3em] text-gold/80 mt-1">
 							PvP Server

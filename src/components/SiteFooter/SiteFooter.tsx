@@ -75,7 +75,7 @@ export function SiteFooter() {
 							/>
 							<div className="flex flex-col leading-none">
 								<span className="font-display text-xl font-bold text-bone tracking-wider">
-									İHTİLAL<span className="text-blood ml-0.5">II</span>
+									İHTİLAL<span className="text-blood ml-0.5">2</span>
 								</span>
 								<span className="text-[9px] uppercase tracking-[0.3em] text-gold/80 mt-1">
 									PvP Server
@@ -133,7 +133,7 @@ export function SiteFooter() {
 						))}
 					</nav>
 					<p className="text-disabledGray text-xs text-center md:text-right tracking-wide">
-						© MMXXVI İhtilal2 · Tüm hakları saklıdır.
+						© 2026 İhtilal2 · Tüm hakları saklıdır.
 						<br />
 						Bu site resmi Metin2 ile bağlantılı değildir.
 					</p>
